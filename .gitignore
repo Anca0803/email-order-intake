@@ -1,0 +1,14 @@
+# secrets
+.env
+*.json.key
+service_account*.json
+credentials*.json
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# run output
+output/
