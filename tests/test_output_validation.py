@@ -2,6 +2,10 @@ from datetime import date
 
 from src.output_validation import check_grounding, parse_llm_output
 
+from src.output_validation import validate_rowgit add .
+git commit -m "Day 3: Orders row validation"
+git push
+
 GOOD = ('{"request_type": "order", "items": [{"product_mentioned": "X2 headphones", '
         '"sku": "HP-X2", "quantity": 10, "customer_unit_price": null}], '
         '"requested_delivery_date": "2027-01-10", "urgency_stated": false, '
@@ -47,3 +51,20 @@ def test_delivery_date_in_past_is_flagged():
     output, _ = parse_llm_output(GOOD)
     problems = check_grounding(output, "10 X2 headphones", date(2027, 2, 1))
     assert "delivery date in the past" in problems
+
+
+
+
+GOOD_ROW = ["EM-0001", "2026-12-15 09:12", "C-101", "North Harbour Music", "HP-X2",
+            "Studio Headphones X2", 10, "109.00", "1090.00", "2027-01-10", 3, "ready",
+            "promo price", "new", "http://127.0.0.1:8000/emails/EM-0001"]
+
+
+def test_good_row_is_accepted():
+    assert validate_row(GOOD_ROW) is None
+
+
+def test_ready_row_without_customer_is_refused():
+    row = GOOD_ROW.copy()
+    row[2] = ""  # no customer_id: the example in contracts.md section 7
+    assert "ready row must have" in validate_row(row)

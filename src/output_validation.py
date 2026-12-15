@@ -67,3 +67,20 @@ def check_grounding(output: LLMOutput, body: str, received: date) -> list[str]:
     if output.requested_delivery_date and output.requested_delivery_date < received:
         problems.append("delivery date in the past")
     return problems
+
+CHECK_RESULTS = {"ready", "needs_review", "not_an_order", "rejected"}
+
+
+def validate_row(row: list) -> str | None:
+    """Output contract (section 7). Returns a reason if the row must NOT be sent, else None."""
+    if len(row) != 15:
+        return f"row has {len(row)} columns, expected 15"
+    if not re.fullmatch(r"EM-\d{4}", str(row[0])):
+        return "email_id missing or wrong format"
+    if row[11] not in CHECK_RESULTS:
+        return f"unknown check_result '{row[11]}'"
+    if row[10] != "" and row[10] not in {1, 2, 3, 4}:
+        return "priority must be 1 to 4"
+    if row[11] == "ready" and (not row[2] or not row[4] or row[6] == "" or not row[7]):
+        return "a ready row must have a customer_id, a sku, a quantity and a price"
+    return None
