@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-15T11:01:37+00:00",
+  "checked_at": "2026-12-15T15:34:36+00:00",
   "source": "api",
   "destination": "sheets",
   "source_check": {
@@ -22,7 +22,7 @@
     "warnings": []
   },
   "destination_check": {
-    "rows_already_in_orders": 1,
-    "test_row": "skipped: EM-9999 already there (duplicate check works)"
+    "rows_already_in_orders": 5,
+    "test_row": "appended EM-9999"
   }
 }
