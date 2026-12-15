@@ -2,9 +2,8 @@ from datetime import date
 
 from src.output_validation import check_grounding, parse_llm_output
 
-from src.output_validation import validate_rowgit add .
-git commit -m "Day 3: Orders row validation"
-git push
+from src.output_validation import validate_row
+
 
 GOOD = ('{"request_type": "order", "items": [{"product_mentioned": "X2 headphones", '
         '"sku": "HP-X2", "quantity": 10, "customer_unit_price": null}], '

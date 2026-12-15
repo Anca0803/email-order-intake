@@ -38,7 +38,7 @@ def test_happy_path_is_ready_with_promo_price():
     assert row[8] == "1090.00"     # 109.00 x 10
     assert row[10] == 3            # delivery in 26 days
     assert row[11] == "ready"
-    assert row[12] == "promo price"
+    assert row[12] == "- promo price"
 
 
 def test_unknown_sender_needs_review():

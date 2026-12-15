@@ -34,7 +34,7 @@ def make_row(email_id: str, received_at: str, check_result: str, notes: list[str
         delivery_date,
         priority,
         check_result,
-        "; ".join(notes),
+        "\n".join(f"- {n}" for n in notes),
         order_status,
         f"{MAILBOX_API_URL}/emails/{email_id}",
     ]

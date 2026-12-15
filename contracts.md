@@ -252,7 +252,7 @@ promo_start_date ≤ email date ≤ promo_end_date?  yes → promo_price
       "customer_unit_price": null
     }
   ],
-  "delivery_date": "2027-01-10",
+  "requested_delivery_date": "2027-01-10",
   "urgency_stated": false,
   "urgency_reason": null,
   "other_requests": [],
@@ -268,7 +268,7 @@ promo_start_date ≤ email date ≤ promo_end_date?  yes → promo_price
 | `items[].sku` | string or `null` | A SKU from the product list in the prompt. The LLM **matches the customer's wording to a `product_name`**, even when no SKU is written (see "Matching products to SKUs"). `null` if no product clearly matches. |
 | `items[].quantity` | integer > 0 or `null` | `null` if the customer gives no clear number |
 | `items[].customer_unit_price` | number or `null` | Only a price the customer actually wrote; `null` otherwise |
-| `delivery_date` | `YYYY-MM-DD` or `null` | `null` if no clear date is given |
+| `requested_delivery_date` | `YYYY-MM-DD` or `null` | `null` if no clear date is given |
 | `urgency_stated` | boolean | `true` only if the customer clearly says it is urgent or explains a time-critical reason ("ASAP", "urgent", "our shop opens Monday") |
 | `urgency_reason` | string or `null` | A short English phrase with the reason, e.g. "store opening on Monday"; `null` if `urgency_stated` is `false` |
 | `other_requests` | list of strings | Short English phrases for non-order requests, e.g. "send the previous invoice". No small talk. |
@@ -376,7 +376,7 @@ The LLM only reports whether the customer **expressed** urgency. Python sets the
 
 The first rule that matches wins. Days are counted from the day the email is processed. Priority is written once and does not change by itself later.
 
-The team works with a filter view sorted by **priority (1 first), then `received_at` (oldest first)**, hiding rows whose `order_status` is `shipped`, `delivered` or `cancelled`.
+The team works with a filter view sorted by **priority (1 first), then `received_at` (oldest first)**, hiding rows whose `order_status` is `order_sent` or `cancelled`.
 
 ## 7. Output contract
 
@@ -410,11 +410,11 @@ Duplicates produce **no row** (only a line in the run log).
 | 7 | `quantity` | integer or empty | From LLM or order file |
 | 8 | `price` | number or empty | Unit price from **our** price list that applies on the email date: promo or standard (section 4). Never the customer's price. |
 | 9 | `line_total` | number or empty | `price × quantity` |
-| 10 | `requested_by` | date or empty | Latest date the customer asked for, not a confirmed delivery date. `YYYY-MM-DD`, from LLM or order file. In code: `delivery_date`. |
+| 10 | `requested_by` | date or empty | Latest date the customer asked for, not a confirmed delivery date. `YYYY-MM-DD`, from LLM or order file. In code: `requested_delivery_date`. |
 | 11 | `priority` | integer 1–4 or empty | Python, rules above; empty for `rejected` |
 | 12 | `check_result` | string | `ready`, `needs_review`, `not_an_order`, `rejected` |
-| 13 | `notes` | string | Everything a person needs to read, joined with `; ` (see below) |
-| 14 | `order_status` | string | Pipeline writes `new` on order rows (empty otherwise); team edits: `new`, `confirmed`, `in_process`, `shipped`, `delivered`, `cancelled` |
+| 13 | `notes` | string | Everything a person needs to read, one per line, each starting with `- ` (see below) |
+| 14 | `order_status` | string | Pipeline writes `new` on order rows (empty otherwise); team edits: `new`, `under_review`, `order_sent`, `cancelled` |
 | 15 | `email_url` | link | `http://127.0.0.1:8000/emails/<email_id>` |
 
 ### `check_result` vs `order_status`
@@ -423,7 +423,7 @@ Duplicates produce **no row** (only a line in the run log).
 |---|---|---|
 | Question it answers | What did the system's checks find? | Where is the order in our process? |
 | Set by | The pipeline, once, when the email is processed | The sales team, by hand |
-| Changes later? | Never | Yes: `new` → `confirmed` → `in_process` → `shipped` → `delivered` (or `cancelled`) |
+| Changes later? | Never | Yes: `new` → `under_review` → `order_sent` (or `cancelled`) |
 
 Because `check_result` never changes, the share of `ready` rows shows the automation rate.
 
