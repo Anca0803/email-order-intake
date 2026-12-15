@@ -445,7 +445,7 @@ Because `check_result` never changes, the share of `ready` rows shows the automa
 | email_id | customer_id | customer | sku | product_name | quantity | price | line_total | priority | check_result | notes |
 |---|---|---|---|---|---|---|---|---|---|---|
 | EM-0001 | C-101 | North Harbour Music | HP-X2 | Studio Headphones X2 | 10 | 109.00 | 1090.00 | 3 | ready | promo price |
-| EM-0021 | C-101 | North Harbour Music | AI-2CH | Audio Interface 2-Channel | 4 | 179.00 | 716.00 | 2 | needs_review | price mismatch: customer 159.00, price list 179.00; also asks: send the last invoice |
+| EM-0021 | C-101 | North Harbour Music | AI-2CH | Audio Interface 2-Channel | 4 | 179.00 | 716.00 | 2 | needs_review | - price mismatch: customer 159.00, price list 179.00<br>- also asks: send the last invoice |
 | EM-0009 | C-103 | Elbe Audio | | | | | | 4 | not_an_order | question: is the 4-channel interface in stock? |
 | EM-0016 | | | | | | | | | rejected | rejected at input: email body is empty |
 
