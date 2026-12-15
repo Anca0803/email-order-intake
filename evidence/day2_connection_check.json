@@ -1,0 +1,28 @@
+{
+  "checked_at": "2026-12-15T11:01:37+00:00",
+  "source": "api",
+  "destination": "sheets",
+  "source_check": {
+    "emails_received": 6,
+    "duplicates_skipped": [
+      "EM-0001"
+    ],
+    "validation": {
+      "EM-0001": "valid",
+      "EM-0009": "valid",
+      "EM-0016": "rejected at input: body: email body is empty",
+      "EM-0017": "rejected at input: received_at: must be an ISO 8601 string, not a number",
+      "EM-0021": "valid"
+    }
+  },
+  "reference_data": {
+    "available": true,
+    "products": 8,
+    "customers": 5,
+    "warnings": []
+  },
+  "destination_check": {
+    "rows_already_in_orders": 1,
+    "test_row": "skipped: EM-9999 already there (duplicate check works)"
+  }
+}
