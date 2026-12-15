@@ -1,0 +1,48 @@
+[
+  {
+    "email_id": "EM-0001",
+    "from": "orders@northharbour-music.example",
+    "received_at": "2026-12-15T09:12:00Z",
+    "subject": "Order for January",
+    "body": "Hi, please send us 10 Studio Headphones X2 and 4 audio interfaces (the 2-channel one). We need them by 10 January. Thanks, Lena"
+  },
+  {
+    "email_id": "EM-0009",
+    "from": "info@elbe-audio.example",
+    "received_at": "2026-12-15T09:40:00Z",
+    "subject": "Question",
+    "body": "Hello, is the 4-channel interface in stock? Regards, Tom"
+  },
+  {
+    "email_id": "EM-0016",
+    "from": "orders@soundworks-studios.example",
+    "received_at": "2026-12-15T10:00:00Z",
+    "subject": "Order",
+    "body": "   "
+  },
+  {
+    "email_id": "EM-0017",
+    "from": "info@elbe-audio.example",
+    "received_at": 1797328320,
+    "subject": "Order",
+    "body": "5 XLR cables please"
+  },
+  {
+    "email_id": "EM-0021",
+    "from": "orders@northharbour-music.example",
+    "received_at": "2026-12-15T11:40:00Z",
+    "subject": "January order",
+    "body": "Hello, please find our order attached. Could you also send us the last invoice? Best regards, Lena",
+    "attachments": [
+      { "filename": "order_january.csv",
+        "url": "http://127.0.0.1:8000/attachments/EM-0021/order_january.csv" }
+    ]
+  },
+  {
+    "email_id": "EM-0001",
+    "from": "orders@northharbour-music.example",
+    "received_at": "2026-12-15T09:12:00Z",
+    "subject": "Order for January",
+    "body": "Hi, please send us 10 Studio Headphones X2 and 4 audio interfaces (the 2-channel one). We need them by 10 January. Thanks, Lena"
+  }
+]
