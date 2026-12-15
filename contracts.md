@@ -136,7 +136,7 @@ Customers use their own column names, so Python matches them against a fixed lis
 | `product_name` | one of `sku` **or** `product_name` | `product name`, `product`, `description` | Used only when the row has no SKU. Must match a `product_name` exactly (upper/lower case and extra spaces ignored). |
 | `quantity` | yes | `quantity`, `qty` | Whole number > 0 |
 | `unit_price` | no | `unit price`, `price`, `net price` | Number with a dot as decimal separator, e.g. `129.00` |
-| `delivery_date` | no | `delivery date` | A date cell or text in `YYYY-MM-DD` |
+| `requested_by` | no | `delivery date` | A date cell or text in `YYYY-MM-DD` |
 
 Other columns are ignored. Empty rows are skipped.
 
@@ -153,7 +153,7 @@ Other columns are ignored. Empty rows are skipped.
 
 - **Items come from the file only.** Items the LLM finds in the email text are ignored, so nothing is counted twice.
 - The LLM still reads the email text for `request_type`, `other_requests`, `unclear_points` and a delivery date.
-- A `delivery_date` in the file wins over one in the email text.
+- A `requested_by` in the file wins over one in the email text.
 
 ## 4. Reference data contract (two Google Sheets, read-only)
 
@@ -252,7 +252,7 @@ promo_start_date ≤ email date ≤ promo_end_date?  yes → promo_price
       "customer_unit_price": null
     }
   ],
-  "requested_delivery_date": "2027-01-10",
+  "delivery_date": "2027-01-10",
   "urgency_stated": false,
   "urgency_reason": null,
   "other_requests": [],
@@ -268,7 +268,7 @@ promo_start_date ≤ email date ≤ promo_end_date?  yes → promo_price
 | `items[].sku` | string or `null` | A SKU from the product list in the prompt. The LLM **matches the customer's wording to a `product_name`**, even when no SKU is written (see "Matching products to SKUs"). `null` if no product clearly matches. |
 | `items[].quantity` | integer > 0 or `null` | `null` if the customer gives no clear number |
 | `items[].customer_unit_price` | number or `null` | Only a price the customer actually wrote; `null` otherwise |
-| `requested_delivery_date` | `YYYY-MM-DD` or `null` | `null` if no clear date is given |
+| `delivery_date` | `YYYY-MM-DD` or `null` | `null` if no clear date is given |
 | `urgency_stated` | boolean | `true` only if the customer clearly says it is urgent or explains a time-critical reason ("ASAP", "urgent", "our shop opens Monday") |
 | `urgency_reason` | string or `null` | A short English phrase with the reason, e.g. "store opening on Monday"; `null` if `urgency_stated` is `false` |
 | `other_requests` | list of strings | Short English phrases for non-order requests, e.g. "send the previous invoice". No small talk. |
@@ -410,7 +410,7 @@ Duplicates produce **no row** (only a line in the run log).
 | 7 | `quantity` | integer or empty | From LLM or order file |
 | 8 | `price` | number or empty | Unit price from **our** price list that applies on the email date: promo or standard (section 4). Never the customer's price. |
 | 9 | `line_total` | number or empty | `price × quantity` |
-| 10 | `delivery_date` | date or empty | `YYYY-MM-DD`, from LLM or order file |
+| 10 | `requested_by` | date or empty | Latest date the customer asked for, not a confirmed delivery date. `YYYY-MM-DD`, from LLM or order file. In code: `delivery_date`. |
 | 11 | `priority` | integer 1–4 or empty | Python, rules above; empty for `rejected` |
 | 12 | `check_result` | string | `ready`, `needs_review`, `not_an_order`, `rejected` |
 | 13 | `notes` | string | Everything a person needs to read, joined with `; ` (see below) |
