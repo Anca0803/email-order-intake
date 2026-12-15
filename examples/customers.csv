@@ -1,0 +1,4 @@
+customer_id,customer_name,email_domain,credit_limit,overdue_amount
+C-101,North Harbour Music,northharbour-music.example,5000.00,0.00
+C-102,Soundworks Studios,soundworks-studios.example,3000.00,2450.00
+C-103,Elbe Audio,elbe-audio.example,8000.00,-300.00
