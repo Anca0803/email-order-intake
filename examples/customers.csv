@@ -1,4 +1,6 @@
 customer_id,customer_name,email_domain,credit_limit,overdue_amount
-C-101,North Harbour Music,northharbour-music.example,5000.00,0.00
-C-102,Soundworks Studios,soundworks-studios.example,3000.00,2450.00
-C-103,Elbe Audio,elbe-audio.example,8000.00,-300.00
+C-101,North Harbour Music,northharbour-music.example,10000,0
+C-102,Soundworks Studios,soundworks-studios.example,8000,0
+C-103,Elbe Audio Rental,elbe-audio.example,5000,-300
+C-104,Riverside Music School,riverside-music.example,3000,1200
+C-105,Beat Corner Shop,beatcorner.example,2000,0

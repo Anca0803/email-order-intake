@@ -1,7 +1,9 @@
 sku,product_name,standard_price,promo_price,promo_start_date,promo_end_date
-HP-X1,Studio Headphones X1,99.00,n/a,,
+HP-X1,Studio Headphones X1,89.00,n/a,,
 HP-X2,Studio Headphones X2,129.00,109.00,2026-12-01,2026-12-31
 AI-2CH,Audio Interface 2-Channel,179.00,n/a,,
-AI-4CH,Audio Interface 4-Channel,249.00,n/a,,
+AI-4CH,Audio Interface 4-Channel,299.00,269.00,2026-11-15,2026-12-15
 MIC-C1,Condenser Microphone C1,149.00,129.00,2027-01-15,2027-02-15
-CAB-XLR3,XLR Cable 3m,12.50,n/a,,
+MIC-D5,Dynamic Microphone D5,79.00,n/a,,
+KB-49,MIDI Keyboard 49 Keys,199.00,n/a,,
+CBL-XLR3,XLR Cable 3 m,12.50,n/a,,

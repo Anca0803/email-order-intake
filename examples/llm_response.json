@@ -1,0 +1,22 @@
+{
+  "request_type": "order",
+  "items": [
+    {
+      "product_mentioned": "Studio Headphones X2",
+      "sku": "HP-X2",
+      "quantity": 10,
+      "customer_unit_price": null
+    },
+    {
+      "product_mentioned": "audio interfaces (the 2-channel one)",
+      "sku": "AI-2CH",
+      "quantity": 4,
+      "customer_unit_price": null
+    }
+  ],
+  "requested_delivery_date": "2027-01-10",
+  "urgency_stated": false,
+  "urgency_reason": null,
+  "other_requests": [],
+  "unclear_points": []
+}
