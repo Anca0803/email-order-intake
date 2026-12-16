@@ -1,0 +1,1 @@
+Cannot open the 'Order intake' sheet. Check OUTPUT_SHEET_ID in .env and that the sheet is shared with the service account. (SpreadsheetNotFound)

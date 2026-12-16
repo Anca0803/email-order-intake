@@ -8,7 +8,7 @@ from pathlib import Path
 
 from src.business_rules import build_rows, make_row
 from src.config import require
-from src.fetch_emails import fetch_emails
+from src.fetch_emails import SourceError, fetch_emails
 from src.input_validation import split_duplicates, validate_email
 from src.llm_extract import LLMCallError, extract_order
 from src.output_validation import check_grounding, parse_llm_output, validate_row
@@ -66,12 +66,22 @@ def main() -> None:
     for warning in ref.warnings:
         print("warning:", warning)
     if args.destination == "sheets":
-        destination = GoogleSheetsDestination(require("OUTPUT_SHEET_ID"))
+        try:
+            destination = GoogleSheetsDestination(require("OUTPUT_SHEET_ID"))
+        except Exception as error:
+            print("Cannot open the 'Order intake' sheet. Check OUTPUT_SHEET_ID in .env "
+                  f"and that the sheet is shared with the service account. ({type(error).__name__})")
+            return
     else:
         destination = MockDestination()
 
     # Skip emails already in Orders (earlier runs) or repeated in this batch
-    emails, duplicates = split_duplicates(fetch_emails(), destination.existing_email_ids())
+    try:
+        inbox = fetch_emails()
+    except SourceError as error:
+        print(f"Cannot read the mailbox. Is the mock server running? ({error})")
+        return
+    emails, duplicates = split_duplicates(inbox, destination.existing_email_ids())
     for email_id in duplicates:
         print(f"{email_id} -> skipped: duplicate")
 

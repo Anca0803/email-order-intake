@@ -1,0 +1,9 @@
+EM-0001 -> skipped: duplicate
+EM-0001 -> not processed, tried again next run: OpenAI call failed: Error code: 404 - The model `model-inexistent` does not exist or you do not have access to it.
+EM-0009 -> not processed, tried again next run: OpenAI call failed: Error code: 404 - The model `model-inexistent` does not exist or you do not have access to it.
+EM-0016 -> rejected at input: body: email body is empty
+EM-0017 -> rejected at input: received_at: must be an ISO 8601 string, not a number
+EM-0021 -> not processed, tried again next run: OpenAI call failed: Error code: 404 - The model `model-inexistent` does not exist or you do not have access to it.
+
+2 rows added to Orders
+Run log saved to evidence\run_20261216_101236.json

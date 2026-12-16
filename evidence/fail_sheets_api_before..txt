@@ -1,0 +1,33 @@
+Traceback (most recent call last):
+  File "C:\Users\Anca\Desktop\Ironhack LABS\week 3\email-order-intake\.venv\Lib\site-packages\gspread\client.py", line 168, in open_by_key
+    spreadsheet = Spreadsheet(self.http_client, {"id": key})
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Anca\Desktop\Ironhack LABS\week 3\email-order-intake\.venv\Lib\site-packages\gspread\spreadsheet.py", line 29, in __init__
+    metadata = self.fetch_sheet_metadata()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Anca\Desktop\Ironhack LABS\week 3\email-order-intake\.venv\Lib\site-packages\gspread\spreadsheet.py", line 230, in fetch_sheet_metadata
+    return self.client.fetch_sheet_metadata(self.id, params=params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Anca\Desktop\Ironhack LABS\week 3\email-order-intake\.venv\Lib\site-packages\gspread\http_client.py", line 305, in fetch_sheet_metadata
+    r = self.request("get", url, params=params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Anca\Desktop\Ironhack LABS\week 3\email-order-intake\.venv\Lib\site-packages\gspread\http_client.py", line 128, in request
+    raise APIError(response)
+gspread.exceptions.APIError: APIError: [404]: Requested entity was not found.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\Anca\Desktop\Ironhack LABS\week 3\email-order-intake\src\integration.py", line 114, in <module>
+    main()
+  File "C:\Users\Anca\Desktop\Ironhack LABS\week 3\email-order-intake\src\integration.py", line 69, in main
+    destination = GoogleSheetsDestination(require("OUTPUT_SHEET_ID"))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Anca\Desktop\Ironhack LABS\week 3\email-order-intake\src\sheets_client.py", line 35, in __init__
+    self.worksheet = get_client().open_by_key(sheet_id).worksheet(tab)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Anca\Desktop\Ironhack LABS\week 3\email-order-intake\.venv\Lib\site-packages\gspread\client.py", line 171, in open_by_key
+    raise SpreadsheetNotFound(ex.response) from ex
+gspread.exceptions.SpreadsheetNotFound: <Response [404]>

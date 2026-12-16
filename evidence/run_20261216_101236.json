@@ -1,0 +1,39 @@
+{
+  "started_at": "2026-12-16T10:12:36+00:00",
+  "destination": "mock",
+  "seconds": 7.0,
+  "duplicates_skipped": [
+    "EM-0001"
+  ],
+  "reference_warnings": [],
+  "rows_sent": 2,
+  "emails": [
+    {
+      "email_id": "EM-0001",
+      "llm_raw": [],
+      "result": "not processed, tried again next run: OpenAI call failed: Error code: 404 - The model `model-inexistent` does not exist or you do not have access to it."
+    },
+    {
+      "email_id": "EM-0009",
+      "llm_raw": [],
+      "result": "not processed, tried again next run: OpenAI call failed: Error code: 404 - The model `model-inexistent` does not exist or you do not have access to it."
+    },
+    {
+      "email_id": "EM-0016",
+      "llm_raw": [],
+      "result": "rejected at input: body: email body is empty",
+      "seconds": 0.01
+    },
+    {
+      "email_id": "EM-0017",
+      "llm_raw": [],
+      "result": "rejected at input: received_at: must be an ISO 8601 string, not a number",
+      "seconds": 0.0
+    },
+    {
+      "email_id": "EM-0021",
+      "llm_raw": [],
+      "result": "not processed, tried again next run: OpenAI call failed: Error code: 404 - The model `model-inexistent` does not exist or you do not have access to it."
+    }
+  ]
+}
