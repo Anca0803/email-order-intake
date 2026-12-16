@@ -75,22 +75,22 @@ order-intake/
 ## 5. Commands
 
 ```bash
-# install
+# install (Windows, Git Bash)
 python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+source .venv/Scripts/activate
+python -m pip install -r requirements.txt
 
 # start the mock inbox (terminal 1)
-uvicorn mock_api.app:app --reload
+python -m uvicorn mock_api.app:app
 
 # run the pipeline (terminal 2)
 python -m src.integration
 
-# run the pipeline without real APIs (recorded LLM replies, local mock sheet)
-python -m src.integration --llm mock --destination mock
+# run without writing to Google Sheets (local mock sheet: output/mock_orders.json)
+python -m src.integration --destination mock
 
 # tests
-pytest -q
+python -m pytest -v
 ```
 
 ## 6. Definition of done
@@ -98,7 +98,7 @@ pytest -q
 A task is done only when all of these are true:
 
 - The code follows `contracts.md`.
-- `pytest -q` passes.
+- `python -m pytest` passes.
 - No invalid record can be written as `ready` or `needs_review`.
 - New behaviour has a test, including at least one failure case.
 - README and `examples/` are updated if the behaviour changed.
@@ -145,3 +145,15 @@ Do not build any of these, even if it seems helpful:
 - Customer-specific prices, discounts or invoice-level credit checks
 - Multi-user, multi-tenant or login features
 - Any extra system not listed in `contracts.md`
+
+## 10. Lessons learned during the build
+
+- Model: `OPENAI_MODEL=gpt-6-luna` (gpt-5-nano was shut down).
+- Git Bash on Windows cannot run the `.venv/Scripts/*.exe` shims. Always use `python -m pip`, `python -m uvicorn`, `python -m pytest`.
+- Field names: the LLM and code use `requested_delivery_date`; the sheet column is `requested_by`.
+- Prompt rules added after the first real run:
+  - A question with no order returns `items: []`.
+  - A delivery deadline is not urgency.
+  - A missing price or date is not an unclear point.
+  - Questions go in `other_requests`.
+- Every external failure (mailbox, OpenAI, Google Sheets) must print one clear sentence and write nothing wrong.
