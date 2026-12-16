@@ -1,0 +1,27 @@
+{
+  "started_at": "2026-12-16T12:02:20+00:00",
+  "destination": "sheets",
+  "seconds": 9.3,
+  "duplicates_skipped": [
+    "EM-0001",
+    "EM-0009",
+    "EM-0016",
+    "EM-0017",
+    "EM-0021",
+    "EM-0001",
+    "EM-0022",
+    "EM-0023"
+  ],
+  "reference_warnings": [],
+  "rows_sent": 1,
+  "emails": [
+    {
+      "email_id": "EM-0024",
+      "llm_raw": [
+        "{\n  \"request_type\": \"complaint\",\n  \"items\": [\n    {\n      \"product_mentioned\": \"Studio Headphones X2\",\n      \"sku\": \"HP-X2\",\n      \"quantity\": 3,\n      \"customer_unit_price\": null\n    }\n  ],\n  \"requested_delivery_date\": null,\n  \"urgency_stated\": false,\n  \"urgency_reason\": null,\n  \"other_requests\": [\"send replacements\"],\n  \"unclear_points\": []\n}"
+      ],
+      "result": "needs_review",
+      "seconds": 3.78
+    }
+  ]
+}

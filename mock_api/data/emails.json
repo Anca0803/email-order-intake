@@ -58,5 +58,12 @@
     "received_at": "2026-12-16T11:00:00Z",
     "subject": "Headphones for our students",
     "body": "Hello, we would like to order 5 Studio Headphones X2 by 15 January. Kind regards, Tom"
+  },
+    {
+    "email_id": "EM-0024",
+    "from": "studio@soundworks-studios.example",
+    "received_at": "2026-12-16T11:45:00Z",
+    "subject": "Broken headphones",
+    "body": "Hello, the 3 Studio Headphones X2 we received yesterday are broken, the left side has no sound. Please send replacements. Best, Mia"
   }
 ]
