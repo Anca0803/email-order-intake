@@ -57,7 +57,7 @@ Share the three Google Sheets with the service account email: **Viewer** on the 
 
 | `check_result` | Meaning | Example |
 |---|---|---|
-| `ready` | All checks passed, can be processed | EM-0001, EM-0021 (items read from a CSV attachment) |
+| `ready` | All checks passed, can be processed |EM-0001 (items in the email text), EM-0021 (items from a CSV attachment) |
 | `needs_review` | A person must look first; the reason is in `notes` | EM-0022 price mismatch, EM-0023 overdue customer, EM-0024 complaint (priority 1) |
 | `not_an_order` | A question or other message | EM-0009 stock question |
 | `rejected` | Broken input, never sent to the LLM | EM-0016 empty body, EM-0017 date as a number |
