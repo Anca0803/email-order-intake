@@ -14,6 +14,7 @@ from src.llm_extract import LLMCallError, extract_order
 from src.output_validation import check_grounding, parse_llm_output, validate_row
 from src.reference_data import load_reference_data
 from src.sheets_client import DestinationError, GoogleSheetsDestination, MockDestination
+from src.attachments import AttachmentError, read_csv_items
 
 OUTBOX = Path("output/failed_outbox.json")
 
@@ -28,6 +29,19 @@ def ask_llm(email, products, log):
         if output:
             return output, None
     return None, reason
+
+def add_attachment_items(email, output):
+    """Python reads .csv attachments; their items join the LLM's items."""
+    items, problems = list(output.items), []
+    for attachment in email.attachments:
+        if not attachment.filename.lower().endswith(".csv"):
+            problems.append(f"attachment not read: {attachment.filename}")
+            continue
+        try:
+            items += read_csv_items(attachment.url)
+        except AttachmentError as error:
+            problems.append(str(error))
+    return output.model_copy(update={"items": items}), problems
 
 
 def process_email(raw_email, ref, today):
@@ -49,7 +63,8 @@ def process_email(raw_email, ref, today):
             rows = [make_row(email.email_id, received, "rejected", [reason])]
         else:
             grounding = check_grounding(output, email.body, email.received_at.date())
-            rows = build_rows(email, output, ref, grounding, today)  # Python decides
+            output, attachment_problems = add_attachment_items(email, output)
+            rows = build_rows(email, output, ref, grounding + attachment_problems, today)  # Python decides
 
     log["result"] = reason or ", ".join(sorted({row[11] for row in rows}))
     log["seconds"] = round(time.perf_counter() - started, 2)

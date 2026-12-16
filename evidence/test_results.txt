@@ -3,21 +3,26 @@ platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Anca\De
 cachedir: .pytest_cache
 rootdir: C:\Users\Anca\Desktop\Ironhack LABS\week 3\email-order-intake
 plugins: anyio-4.16.0
-collecting ... collected 14 items
+collecting ... collected 19 items
 
-tests/test_business_rules.py::test_happy_path_is_ready_with_promo_price PASSED [  7%]
-tests/test_business_rules.py::test_unknown_sender_needs_review PASSED    [ 14%]
-tests/test_business_rules.py::test_question_is_not_an_order PASSED       [ 21%]
-tests/test_input_validation.py::test_empty_body_is_rejected PASSED       [ 28%]
-tests/test_input_validation.py::test_number_date_is_rejected PASSED      [ 35%]
-tests/test_output_validation.py::test_valid_output_passes PASSED         [ 42%]
-tests/test_output_validation.py::test_not_json_is_rejected PASSED        [ 50%]
-tests/test_output_validation.py::test_missing_field_is_rejected PASSED   [ 57%]
-tests/test_output_validation.py::test_extra_field_is_rejected PASSED     [ 64%]
-tests/test_output_validation.py::test_invented_quantity_is_flagged PASSED [ 71%]
-tests/test_output_validation.py::test_quantity_in_words_is_accepted PASSED [ 78%]
-tests/test_output_validation.py::test_delivery_date_in_past_is_flagged PASSED [ 85%]
-tests/test_output_validation.py::test_good_row_is_accepted PASSED        [ 92%]
+tests/test_attachments.py::test_csv_rows_become_items PASSED             [  5%]
+tests/test_attachments.py::test_bad_csv_is_refused PASSED                [ 10%]
+tests/test_business_rules.py::test_happy_path_is_ready_with_promo_price PASSED [ 15%]
+tests/test_business_rules.py::test_unknown_sender_needs_review PASSED    [ 21%]
+tests/test_business_rules.py::test_question_is_not_an_order PASSED       [ 26%]
+tests/test_business_rules.py::test_price_mismatch_needs_review PASSED    [ 31%]
+tests/test_business_rules.py::test_overdue_customer_needs_review PASSED  [ 36%]
+tests/test_business_rules.py::test_credit_limit_exceeded_needs_review PASSED [ 42%]
+tests/test_input_validation.py::test_empty_body_is_rejected PASSED       [ 47%]
+tests/test_input_validation.py::test_number_date_is_rejected PASSED      [ 52%]
+tests/test_output_validation.py::test_valid_output_passes PASSED         [ 57%]
+tests/test_output_validation.py::test_not_json_is_rejected PASSED        [ 63%]
+tests/test_output_validation.py::test_missing_field_is_rejected PASSED   [ 68%]
+tests/test_output_validation.py::test_extra_field_is_rejected PASSED     [ 73%]
+tests/test_output_validation.py::test_invented_quantity_is_flagged PASSED [ 78%]
+tests/test_output_validation.py::test_quantity_in_words_is_accepted PASSED [ 84%]
+tests/test_output_validation.py::test_delivery_date_in_past_is_flagged PASSED [ 89%]
+tests/test_output_validation.py::test_good_row_is_accepted PASSED        [ 94%]
 tests/test_output_validation.py::test_ready_row_without_customer_is_refused PASSED [100%]
 
-============================= 14 passed in 0.30s ==============================
+============================= 19 passed in 0.34s ==============================
