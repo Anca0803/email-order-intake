@@ -50,3 +50,10 @@ def test_unknown_sender_needs_review():
 def test_question_is_not_an_order():
     [row] = build_rows(make_email(), make_output("question", "[]"), REF, [], TODAY)
     assert row[11] == "not_an_order"
+
+def test_price_mismatch_needs_review():
+    items = ('[{"product_mentioned": "X2 headphones", "sku": "HP-X2", '
+             '"quantity": 10, "customer_unit_price": 99.00}]')
+    [row] = build_rows(make_email(), make_output(items=items), REF, [], TODAY)
+    assert row[11] == "needs_review"
+    assert "price mismatch" in row[12]

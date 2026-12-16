@@ -44,5 +44,12 @@
     "received_at": "2026-12-15T09:12:00Z",
     "subject": "Order for January",
     "body": "Hi, please send us 10 Studio Headphones X2 and 4 audio interfaces (the 2-channel one). We need them by 10 January. Thanks, Lena"
+  },
+    {
+    "email_id": "EM-0022",
+    "from": "orders@northharbour-music.example",
+    "received_at": "2026-12-16T10:30:00Z",
+    "subject": "Order audio interfaces",
+    "body": "Hi, please send 4 Audio Interface 2-Channel at 159 EUR each, as agreed. Thanks, Lena"
   }
 ]

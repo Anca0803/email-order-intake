@@ -414,7 +414,7 @@ Duplicates produce **no row** (only a line in the run log).
 | 11 | `priority` | integer 1–4 or empty | Python, rules above; empty for `rejected` |
 | 12 | `check_result` | string | `ready`, `needs_review`, `not_an_order`, `rejected` |
 | 13 | `notes` | string | Everything a person needs to read, one per line, each starting with `- ` (see below) |
-| 14 | `order_status` | string | Pipeline writes `new` on order rows (empty otherwise); team edits: `new`, `under_review`, `order_sent`, `cancelled` |
+| 14 | `order_status` | string | Pipeline writes `new` on every row; team edits: `new`, `under_review`, `order_sent`, `cancelled` |
 | 15 | `email_url` | link | `http://127.0.0.1:8000/emails/<email_id>` |
 
 ### `check_result` vs `order_status`

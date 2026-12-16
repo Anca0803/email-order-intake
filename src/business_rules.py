@@ -19,7 +19,7 @@ def money(value: Decimal) -> str:
 
 def make_row(email_id: str, received_at: str, check_result: str, notes: list[str], *,
              customer=None, sku="", product_name="", quantity="", price="",
-             line_total="", delivery_date="", priority="", order_status="") -> list:
+             line_total="", delivery_date="", priority="", order_status="new") -> list:
     """One Orders row: the 15 columns of contracts.md section 7, in order."""
     return [
         email_id,
