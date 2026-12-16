@@ -51,5 +51,12 @@
     "received_at": "2026-12-16T10:30:00Z",
     "subject": "Order audio interfaces",
     "body": "Hi, please send 4 Audio Interface 2-Channel at 159 EUR each, as agreed. Thanks, Lena"
+  },
+    {
+    "email_id": "EM-0023",
+    "from": "office@riverside-music.example",
+    "received_at": "2026-12-16T11:00:00Z",
+    "subject": "Headphones for our students",
+    "body": "Hello, we would like to order 5 Studio Headphones X2 by 15 January. Kind regards, Tom"
   }
 ]

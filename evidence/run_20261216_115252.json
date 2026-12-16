@@ -1,0 +1,26 @@
+{
+  "started_at": "2026-12-16T11:52:52+00:00",
+  "destination": "sheets",
+  "seconds": 7.5,
+  "duplicates_skipped": [
+    "EM-0001",
+    "EM-0009",
+    "EM-0016",
+    "EM-0017",
+    "EM-0021",
+    "EM-0001",
+    "EM-0023"
+  ],
+  "reference_warnings": [],
+  "rows_sent": 1,
+  "emails": [
+    {
+      "email_id": "EM-0022",
+      "llm_raw": [
+        "{\n  \"request_type\": \"order\",\n  \"items\": [\n    {\n      \"product_mentioned\": \"Audio Interface 2-Channel\",\n      \"sku\": \"AI-2CH\",\n      \"quantity\": 4,\n      \"customer_unit_price\": 159.00\n    }\n  ],\n  \"requested_delivery_date\": null,\n  \"urgency_stated\": false,\n  \"urgency_reason\": null,\n  \"other_requests\": [],\n  \"unclear_points\": []\n}"
+      ],
+      "result": "needs_review",
+      "seconds": 2.7
+    }
+  ]
+}

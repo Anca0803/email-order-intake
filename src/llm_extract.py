@@ -15,7 +15,7 @@ a music-gear wholesaler. Return ONLY a JSON object with exactly these fields:
       "product_mentioned": the customer's own words for the product,
       "sku": a SKU from the product list, or null,
       "quantity": whole number > 0, or null,
-      "customer_unit_price": a price the customer wrote, or null
+      "customer_unit_price": the unit price the customer wrote, as a plain number without currency (for example 159.00), or null
     }
   ],
   "requested_delivery_date": "YYYY-MM-DD" or null,

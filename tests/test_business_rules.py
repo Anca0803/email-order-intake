@@ -57,3 +57,18 @@ def test_price_mismatch_needs_review():
     [row] = build_rows(make_email(), make_output(items=items), REF, [], TODAY)
     assert row[11] == "needs_review"
     assert "price mismatch" in row[12]
+
+def test_overdue_customer_needs_review():
+    REF.customers["riverside-music.example"] = Customer.model_validate({
+        "customer_id": "C-104", "customer_name": "Riverside Music School",
+        "email_domain": "riverside-music.example", "credit_limit": "3000", "overdue_amount": "1200"})
+    [row] = build_rows(make_email("office@riverside-music.example"), make_output(), REF, [], TODAY)
+    assert row[11] == "needs_review"
+    assert "overdue amount: 1200.00" in row[12]
+
+
+def test_credit_limit_exceeded_needs_review():
+    items = '[{"product_mentioned": "X2 headphones", "sku": "HP-X2", "quantity": 100, "customer_unit_price": null}]'
+    [row] = build_rows(make_email(), make_output(items=items), REF, [], TODAY)
+    assert row[11] == "needs_review"
+    assert "credit limit exceeded" in row[12]

@@ -102,6 +102,15 @@ def build_rows(email: Email, output: LLMOutput, ref: ReferenceData,
             problems.append(f"item {n}: quantity missing")
         lines.append(line)
 
+    if customer is not None:
+        if customer.overdue_amount > 0:
+            problems.append(f"customer has overdue amount: {money(customer.overdue_amount)} €")
+        order_total = sum((line["price"] * line["quantity"] for line in lines
+                           if line["price"] is not None and line["quantity"] is not None), Decimal("0"))
+        if customer.overdue_amount + order_total > customer.credit_limit:
+            problems.append(f"credit limit exceeded: {money(customer.overdue_amount)} € + "
+                            f"{money(order_total)} € > {money(customer.credit_limit)} €")
+    
     check_result = "needs_review" if problems else "ready"
     common = {"customer": customer, "delivery_date": delivery, "order_status": "new",
               "priority": get_priority(output, bool(problems), today)}
