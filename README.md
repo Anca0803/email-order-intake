@@ -1,6 +1,6 @@
-# Order Intake: customer emails → checked orders in Google Sheets
+# Order Email Automation: from sales inbox emails to a pre-checked order list in Google Sheets
 
-Turns customer order emails into checked order rows automatically, so sales admins stop retyping them by hand.
+Reads customer emails automatically, checks every order against prices, customers and credit, and prepares a pre-checked list, so order processing specialists stop retyping orders by hand.
 
 **Fictional company:** NordSound Distribution, a music-gear wholesaler. All data is synthetic.
 
