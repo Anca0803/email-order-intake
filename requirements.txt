@@ -1,23 +1,20 @@
 # mock inbox API
-fastapi>=0.115
-uvicorn>=0.30
+fastapi==0.168.1
+uvicorn==0.57.0
 
 # validation and settings
-pydantic>=2.7
-python-dotenv>=1.0
+pydantic==2.14.4
+python-dotenv==1.2.4
 
 # HTTP calls to the mock inbox API
-requests>=2.31
+requests==2.34.2
 
 # Google Sheets (reference data and destination)
-gspread>=6.0
-google-auth>=2.29
+# google-auth is installed automatically with gspread
+gspread==6.2.1
 
-# reading customer order files (.xlsx)
-openpyxl>=3.1
-
-# LLM (used from day 3)
-openai>=1.40
+# LLM
+openai==3.69.1
 
 # tests
-pytest>=8.0
+pytest==9.2.0
