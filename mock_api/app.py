@@ -36,3 +36,9 @@ def get_attachment(email_id: str, filename: str) -> FileResponse:
     if ATTACHMENTS_DIR.resolve() not in path.parents or not path.is_file():
         raise HTTPException(status_code=404, detail="attachment not found")
     return FileResponse(path)
+
+from fastapi.responses import RedirectResponse
+
+@app.get("/")
+def home():
+    return RedirectResponse("/emails")
