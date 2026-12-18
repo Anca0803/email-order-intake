@@ -9,12 +9,12 @@
 | Role | System | How we connect |
 |---|---|---|
 | **Source** | Mock inbox API (FastAPI), standing in for the shared sales mailbox | `GET /emails`, `GET /emails/{id}`, `GET /attachments/{id}/{file}` |
-| **Reference data 1** | Google Sheet **"Products & prices"** | Google Sheets API, read-only |
+| **Reference data 1** | Google Sheet **"Products"** | Google Sheets API, read-only |
 | **Reference data 2** | Google Sheet **"Customers"** | Google Sheets API, read-only |
 | **LLM** | OpenAI | OpenAI API with JSON output, one call per email; model set in `OPENAI_MODEL` |
-| **Destination** | Google Sheet **"Order intake"**, one tab `Orders` | Google Sheets API `values.append`, append only |
+| **Destination** | Google Sheet **"Orders"**, one tab `Orders` | Google Sheets API `values.append`, append only |
 
-The two reference sheets are **never written to**. All results go to the separate "Order intake" sheet.
+The two reference sheets are **never written to**. All results go to the separate "Orders" sheet.
 
 ## 1. System flow and trust boundaries
 
@@ -40,7 +40,7 @@ The two reference sheets are **never written to**. All results go to the separat
                                ║                                 row matches contract
                                ║                                        │
                                ║                                        ▼
-                               ║                               📊 "Order intake" sheet (append only)
+                               ║                               📊 "Orders" sheet (append only)
                                ║                                 one tab: Orders
 ```
 
@@ -380,7 +380,7 @@ The team works with a filter view sorted by **priority (1 first), then `received
 
 ## 7. Output contract
 
-**Destination system:** Google Sheets, a separate spreadsheet "Order intake" (not one of the two reference sheets), with **one tab called `Orders`**.
+**Destination system:** Google Sheets, a separate spreadsheet "Orders" (not one of the two reference sheets), with **one tab called `Orders`**.
 
 **Request method:** Google Sheets API `spreadsheets.values.append`. The pipeline only **appends** rows and never updates or deletes them.
 

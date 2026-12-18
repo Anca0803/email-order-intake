@@ -1,0 +1,72 @@
+{
+  "started_at": "2026-12-18T10:06:42+00:00",
+  "destination": "sheets",
+  "seconds": 19.7,
+  "duplicates_skipped": [
+    "EM-0001"
+  ],
+  "reference_warnings": [],
+  "rows_sent": 10,
+  "emails": [
+    {
+      "email_id": "EM-0001",
+      "llm_raw": [
+        "{\n  \"request_type\": \"order\",\n  \"items\": [\n    {\n      \"product_mentioned\": \"Studio Headphones X2\",\n      \"sku\": \"HP-X2\",\n      \"quantity\": 10,\n      \"customer_unit_price\": null\n    },\n    {\n      \"product_mentioned\": \"audio interfaces (the 2-channel one)\",\n      \"sku\": \"AI-2CH\",\n      \"quantity\": 4,\n      \"customer_unit_price\": null\n    }\n  ],\n  \"requested_delivery_date\": \"2027-01-10\",\n  \"urgency_stated\": false,\n  \"urgency_reason\": null,\n  \"other_requests\": [],\n  \"unclear_points\": []\n}"
+      ],
+      "result": "ready",
+      "seconds": 3.44
+    },
+    {
+      "email_id": "EM-0009",
+      "llm_raw": [
+        "{\"request_type\":\"question\",\"items\":[],\"requested_delivery_date\":null,\"urgency_stated\":false,\"urgency_reason\":null,\"other_requests\":[\"is the 4-channel interface in stock?\"],\"unclear_points\":[]}"
+      ],
+      "result": "not_an_order",
+      "seconds": 1.6
+    },
+    {
+      "email_id": "EM-0016",
+      "llm_raw": [],
+      "result": "rejected at input: body: email body is empty",
+      "seconds": 0.01
+    },
+    {
+      "email_id": "EM-0017",
+      "llm_raw": [],
+      "result": "rejected at input: received_at: must be an ISO 8601 string, not a number",
+      "seconds": 0.0
+    },
+    {
+      "email_id": "EM-0021",
+      "llm_raw": [
+        "{\n  \"request_type\": \"order\",\n  \"items\": [],\n  \"requested_delivery_date\": null,\n  \"urgency_stated\": false,\n  \"urgency_reason\": null,\n  \"other_requests\": [\"send the last invoice\"],\n  \"unclear_points\": []\n}"
+      ],
+      "result": "ready",
+      "seconds": 2.07
+    },
+    {
+      "email_id": "EM-0022",
+      "llm_raw": [
+        "{\n  \"request_type\": \"order\",\n  \"items\": [\n    {\n      \"product_mentioned\": \"Audio Interface 2-Channel\",\n      \"sku\": \"AI-2CH\",\n      \"quantity\": 4,\n      \"customer_unit_price\": 159\n    }\n  ],\n  \"requested_delivery_date\": null,\n  \"urgency_stated\": false,\n  \"urgency_reason\": null,\n  \"other_requests\": [],\n  \"unclear_points\": []\n}"
+      ],
+      "result": "needs_review",
+      "seconds": 2.15
+    },
+    {
+      "email_id": "EM-0023",
+      "llm_raw": [
+        "{\"request_type\":\"order\",\"items\":[{\"product_mentioned\":\"Studio Headphones X2\",\"sku\":\"HP-X2\",\"quantity\":5,\"customer_unit_price\":null}],\"requested_delivery_date\":\"2027-01-15\",\"urgency_stated\":false,\"urgency_reason\":null,\"other_requests\":[],\"unclear_points\":[]}"
+      ],
+      "result": "needs_review",
+      "seconds": 2.05
+    },
+    {
+      "email_id": "EM-0024",
+      "llm_raw": [
+        "{\n  \"request_type\": \"complaint\",\n  \"items\": [\n    {\n      \"product_mentioned\": \"Studio Headphones X2\",\n      \"sku\": \"HP-X2\",\n      \"quantity\": 3,\n      \"customer_unit_price\": null\n    }\n  ],\n  \"requested_delivery_date\": null,\n  \"urgency_stated\": false,\n  \"urgency_reason\": null,\n  \"other_requests\": [\"send replacements\"],\n  \"unclear_points\": []\n}"
+      ],
+      "result": "needs_review",
+      "seconds": 2.35
+    }
+  ]
+}
